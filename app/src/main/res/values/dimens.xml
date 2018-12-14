@@ -13,6 +13,7 @@
 
     <dimen name="welcome_content_container_padding_end">24dp</dimen>
     <dimen name="welcome_content_container_padding_start">24dp</dimen>
+    <dimen name="welcome_logo_margin_bottom">40dp</dimen>
     <dimen name="welcome_title_text_size">48sp</dimen>
     <dimen name="welcome_title_padding_bottom">16dp</dimen>
     <dimen name="welcome_title_line_height">56dp</dimen>
