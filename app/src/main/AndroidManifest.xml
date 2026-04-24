@@ -211,6 +211,10 @@
                 <action android:name="org.lineageos.setupwizard.LINEAGE_BOOTLOADER_WARNING" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="org.lineageos.setupwizard.LINEAGE_FRP_WARNING" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
         <activity
