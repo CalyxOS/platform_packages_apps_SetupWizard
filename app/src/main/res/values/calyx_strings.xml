@@ -51,4 +51,12 @@
     <!-- Used to avoid confusion about what this Setup Wizard affects -->
     <string name="personal_profile">personal profile</string>
     <string name="managed_profile">work profile</string>
+
+    <!-- Location services -->
+    <string name="location_description">Choose how your device manages its location.</string>
+    <string name="microg_location_services_header">microG location services</string>
+    <string name="microg_network_location_label">Network location support</string>
+    <string name="microg_network_location_summary">Improve location services by querying the chosen location database with nearby Wi-Fi and cellular networks. This uses Nominatim for address lookups and remembers GPS coordinates of nearby networks. You can change the options later in microG Settings.</string>
+    <string name="microg_location_database_header">Choose location database</string>
+    <string name="microg_online_source_none_summary2">Do not use online database for location lookups</string>
 </resources>
