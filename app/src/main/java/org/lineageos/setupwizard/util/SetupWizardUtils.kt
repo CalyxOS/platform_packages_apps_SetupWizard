@@ -72,6 +72,9 @@ object SetupWizardUtils {
 
     private val PACKAGE_INSTALLERS = listOf(FDROID_BASIC_PACKAGE, AURORA_STORE_PACKAGE)
 
+    const val MICROG_NETWORK_LOCATION = "microg_network_location"
+    const val MICROG_LOCATION_PROVIDER = "microg_location_provider"
+
     fun getPrefs(context: Context): SharedPreferences =
         context.getSharedPreferences("SetupWizardPrefs", MODE_PRIVATE)
 
