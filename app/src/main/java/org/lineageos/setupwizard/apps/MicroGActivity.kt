@@ -5,11 +5,10 @@
 
 package org.lineageos.setupwizard.apps
 
-import android.content.Intent
-import android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-import android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
 import android.os.Bundle
+import android.widget.ImageView
 import com.google.android.setupcompat.util.ResultCodes.RESULT_SKIP
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.setupdesign.items.SwitchItem
 import org.lineageos.setupwizard.R
 import org.lineageos.setupwizard.SetupWizardApp
@@ -34,30 +33,48 @@ class MicroGActivity : BaseSetupWizardActivity() {
             return
         }
 
-        setDescriptionText(getString(R.string.microg_description2))
+        setDescriptionText(getString(R.string.microg_summary))
 
-        enableSwitch.apply {
-            summary =
-                getString(
-                    R.string.microg_summary,
-                    if (SetupWizardUtils.isManagedProfile(this@MicroGActivity)) {
-                        getString(R.string.managed_profile)
-                    } else {
-                        getString(R.string.personal_profile)
-                    },
-                )
-            setOnCheckedChangeListener { _, isChecked -> setInstallPreferences(isChecked) }
+        enableSwitch.setOnCheckedChangeListener { _, isChecked ->
+            setInstallPreferences(isChecked)
+            if (!isChecked) {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.microg_play_services_disabled_title)
+                    .setMessage(R.string.microg_play_services_disabled_message)
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(R.string.confirm, null)
+                    .show()
+            }
+        }
+        notificationSwitch.setOnCheckedChangeListener { _, isChecked ->
+            if (!isChecked && enableSwitch.isChecked) {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.microg_push_notification_disabled_title)
+                    .setMessage(R.string.microg_push_notification_disabled_message)
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(R.string.confirm, null)
+                    .show()
+            }
         }
 
         setInstallPreferences(enableSwitch.isChecked)
     }
 
     override fun onNextPressed() {
-        SetupWizardApp.settingsBundle.apply {
-            putBoolean(MICROG_SERVICE_ENABLED, enableSwitch.isChecked)
-            putBoolean(MICROG_PUSH_NOTIFCATIONS, notificationSwitch.isChecked)
-        }
-        super.onNextPressed()
+        val view = layoutInflater.inflate(R.layout.microg_review_dialog, null)
+        view
+            .requireViewById<ImageView>(R.id.microg_play_services_state)
+            .setReviewState(enableSwitch.isChecked)
+        view
+            .requireViewById<ImageView>(R.id.microg_push_notification_state)
+            .setReviewState(notificationSwitch.isChecked)
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.microg_review_title)
+            .setMessage(R.string.microg_review_message)
+            .setView(view)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.confirm) { _, _ -> onConfirmPressed() }
+            .show()
     }
 
     override val layoutResId = R.layout.setup_microg
@@ -69,5 +86,18 @@ class MicroGActivity : BaseSetupWizardActivity() {
     private fun setInstallPreferences(enable: Boolean) {
         notificationSwitch.isEnabled = enable
         notificationSwitch.isChecked = enable
+    }
+
+    private fun ImageView.setReviewState(enabled: Boolean) {
+        setImageResource(if (enabled) R.drawable.ic_check else R.drawable.ic_close)
+        contentDescription = getString(if (enabled) R.string.allowed else R.string.notallowed)
+    }
+
+    private fun onConfirmPressed() {
+        SetupWizardApp.settingsBundle.apply {
+            putBoolean(MICROG_SERVICE_ENABLED, enableSwitch.isChecked)
+            putBoolean(MICROG_PUSH_NOTIFCATIONS, notificationSwitch.isChecked)
+        }
+        super.onNextPressed()
     }
 }

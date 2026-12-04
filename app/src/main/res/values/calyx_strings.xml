@@ -13,6 +13,7 @@
     <string name="set">Set</string>
     <string name="unset">Unset</string>
     <string name="reboot">Reboot</string>
+    <string name="confirm">Confirm</string>
 
     <!-- Device information -->
     <string name="device_info_bootloader">Bootloader</string>
@@ -27,32 +28,30 @@
     <string name="bootloader_warning_summary">This device\'s bootloader is currently unlocked. Please lock the bootloader from a computer. Visit <a href="https://calyxos.org/lock">calyxos.org/lock</a> for more info.</string>
 
     <!-- MicroG setup -->
-    <string name="microg_title">Google Services</string>
-    <string name="microg_description2">microG is a open source replacement for <b>Google Play Services</b> (and related software), but it only includes the useful parts. Unlike Play Services, microG does not have any advertising or location tracking, for example.</string>
-    <string name="microg_switch_label2">Google Services Compatibility</string>
-    <!-- profileType is replaced by personal_profile or managed_profile -->
-    <string name="microg_summary">This allows apps such as <b>Google Maps, YouTube and ride-sharing services</b> to run. Disable this if you don\'t plan on running apps that require Google services in your <xliff:g id="profileType" example="personal profile">%1$s</xliff:g>. This setting cannot be changed later.</string>
-    <string name="microg_defaults_switch_label">Push notification support</string>
-    <string name="microg_defaults_summary">Allow apps to register for push notifications with Google. This registers your device to Google services, without any device-specific unique identifiers. This can be enabled later from microG Settings, however any apps setup earlier will need to be re-installed to work properly.</string>
-    <string name="microg_location_switch_label">Network location</string>
-    <string name="microg_location_summary2">Improve location services by querying the chosen service with nearby Wi-Fi and cellular networks, using Nominatim for address lookups, and remembering GPS coordinates of nearby networks. You can customize these options more granularly in microG Settings later.</string>
+    <string name="microg_title">microG for Google Play Services</string>
+    <string name="microg_summary">microG is a free and open-source replacement for Google Play Services. It allows you to run apps that require Play Services without being profiled, enable push notifications without device-tracking identifiers, and customize network location services to your needs.</string>
+    <string name="microg_play_services_title">Play Services support</string>
+    <string name="microg_play_services_summary">Allow apps dependent on Play Services to run, such as Google Maps, YouTube, and ride-share apps.</string>
+    <string name="microg_push_notification_title">Push notification support</string>
+    <string name="microg_push_notification_summary">Allow apps to send push notifications. This registers your device with Google without a device-specific identifier.</string>
+
+    <!-- MicroG review/confirmation -->
+    <string name="microg_review_title">Finish microG setup</string>
+    <string name="microg_review_message">Review and confirm your choices.</string>
+    <string name="microg_play_services_disabled_title">Play Services disabled</string>
+    <string name="microg_play_services_disabled_message">If you disable Play Services support, you cannot change it later unless you install the OS again.</string>
+    <string name="microg_push_notification_disabled_title">Push notification disabled</string>
+    <string name="microg_push_notification_disabled_message">You can enable push notification support later in microG Settings. However, apps you installed previously need to be re-installed to work properly.</string>
+
+    <!-- MicroG location -->
+    <string name="microg_location_services_header">microG location services</string>
+    <string name="microg_network_location_title">Network location support</string>
+    <string name="microg_network_location_summary">Improve location services by querying the chosen location database with nearby Wi-Fi and cellular networks. This uses Nominatim for address lookups and remembers GPS coordinates of nearby networks. You can change the options later in microG Settings.</string>
     <string name="microg_online_source_positon_title">Positon (suggested)</string>
     <string name="microg_online_source_positon_summary">positon.xyz - see site for terms</string>
     <string name="microg_online_source_beacondb_title">BeaconDB</string>
     <string name="microg_online_source_beacondb_summary">beacondb.net - see site for terms</string>
     <string name="microg_online_source_none_title">None</string>
-    <string name="microg_online_source_none_summary">Do not use nearby Wi-Fi and cellular networks for online location lookups.</string>
-    <string name="microg_online_source_select_summary">Please choose an online source:</string>
-
-    <!-- Used to avoid confusion about what this Setup Wizard affects -->
-    <string name="personal_profile">personal profile</string>
-    <string name="managed_profile">work profile</string>
-
-    <!-- Location services -->
-    <string name="location_description">Choose how your device manages its location.</string>
-    <string name="microg_location_services_header">microG location services</string>
-    <string name="microg_network_location_label">Network location support</string>
-    <string name="microg_network_location_summary">Improve location services by querying the chosen location database with nearby Wi-Fi and cellular networks. This uses Nominatim for address lookups and remembers GPS coordinates of nearby networks. You can change the options later in microG Settings.</string>
-    <string name="microg_location_database_header">Choose location database</string>
-    <string name="microg_online_source_none_summary2">Do not use online database for location lookups</string>
+    <string name="microg_online_source_none_summary">Do not use online database for location lookups</string>
+    <string name="microg_online_source_select_summary">Choose location database</string>
 </resources>
