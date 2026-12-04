@@ -27,13 +27,13 @@
             android:checked="true"
             android:layout="@layout/setup_items_switch"
             android:summary="@string/microg_network_location_summary"
-            android:title="@string/microg_network_location_label" />
+            android:title="@string/microg_network_location_title" />
 
     </SectionItem>
 
     <SectionItem
         android:id="@+id/online_source_select"
-        android:title="@string/microg_location_database_header">
+        android:title="@string/microg_online_source_select_title">
 
         <RadioButtonItem
             android:id="@+id/online_source_position"
@@ -48,7 +48,7 @@
         <RadioButtonItem
             android:id="@+id/online_source_none"
             android:title="@string/microg_online_source_none_title"
-            android:summary="@string/microg_online_source_none_summary2" />
+            android:summary="@string/microg_online_source_none_summary" />
 
     </SectionItem>
 

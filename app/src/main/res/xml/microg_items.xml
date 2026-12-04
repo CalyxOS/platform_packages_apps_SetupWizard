@@ -9,16 +9,16 @@
         android:id="@+id/gms_compatibility"
         android:icon="@drawable/ic_playstore"
         android:layout="@layout/setup_items_switch"
-        android:summary="@string/microg_summary"
-        android:title="@string/microg_switch_label2"
+        android:summary="@string/microg_play_services_summary"
+        android:title="@string/microg_play_services_title"
         android:checked="true" />
 
     <SwitchItem
         android:id="@+id/push_notifications"
         android:icon="@drawable/ic_notification"
         android:layout="@layout/setup_items_switch"
-        android:summary="@string/microg_defaults_summary"
-        android:title="@string/microg_defaults_switch_label"
+        android:summary="@string/microg_push_notification_summary"
+        android:title="@string/microg_push_notification_title"
         android:checked="true" />
 
 </ItemGroup>
