@@ -57,7 +57,10 @@ class LocationSettingsActivity : BaseSetupWizardActivity() {
             }
         }
 
+        locationNetworkAccess.setOnCheckedChangeListener { _, _ -> updateProviderVisibility() }
+
         setLocationProvider(LocationProvider.POSITION)
+        updateProviderVisibility()
     }
 
     override fun onResume() {
@@ -93,11 +96,13 @@ class LocationSettingsActivity : BaseSetupWizardActivity() {
     private fun locationProviderItem(provider: LocationProvider) =
         itemAdapter.findItemById(provider.itemId) as RadioButtonItem
 
-    private fun setLocationProvider(selection: LocationProvider) {
+    private fun updateProviderVisibility() {
         LocationProvider.entries.forEach { provider ->
             locationProviderItem(provider).isVisible = locationNetworkAccess.isChecked
         }
+    }
 
+    private fun setLocationProvider(selection: LocationProvider) {
         if (isUpdatingProviders) return
         isUpdatingProviders = true
 
