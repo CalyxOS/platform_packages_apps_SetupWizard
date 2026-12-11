@@ -25,6 +25,7 @@ class MicroGActivity : BaseSetupWizardActivity() {
     private val notificationSwitch by lazy {
         itemAdapter.findItemById(R.id.push_notifications) as SwitchItem
     }
+    private var forceUpdate = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,22 +37,27 @@ class MicroGActivity : BaseSetupWizardActivity() {
         setDescriptionText(getString(R.string.microg_summary))
 
         enableSwitch.setOnCheckedChangeListener { _, isChecked ->
-            setInstallPreferences(isChecked)
-            if (!isChecked) {
+            if (forceUpdate) return@setOnCheckedChangeListener
+            if (isChecked) {
+                setInstallPreferences(isChecked)
+            } else {
                 MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.microg_play_services_disabled_title)
                     .setMessage(R.string.microg_play_services_disabled_message)
-                    .setNegativeButton(R.string.cancel, null)
-                    .setPositiveButton(R.string.confirm, null)
+                    .setNegativeButton(R.string.cancel) { _, _ -> restoreSwitchItem(enableSwitch) }
+                    .setOnCancelListener { restoreSwitchItem(enableSwitch) }
+                    .setPositiveButton(R.string.confirm) { _, _ -> setInstallPreferences(false) }
                     .show()
             }
         }
         notificationSwitch.setOnCheckedChangeListener { _, isChecked ->
+            if (forceUpdate) return@setOnCheckedChangeListener
             if (!isChecked && enableSwitch.isChecked) {
                 MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.microg_push_notification_disabled_title)
                     .setMessage(R.string.microg_push_notification_disabled_message)
-                    .setNegativeButton(R.string.cancel, null)
+                    .setNegativeButton(R.string.cancel) { _, _ -> restoreSwitchItem(notificationSwitch) }
+                    .setOnCancelListener { restoreSwitchItem(notificationSwitch) }
                     .setPositiveButton(R.string.confirm, null)
                     .show()
             }
@@ -82,6 +88,12 @@ class MicroGActivity : BaseSetupWizardActivity() {
     override val titleResId = R.string.microg_title
 
     override val iconResId = R.drawable.microg_logo
+
+    private fun restoreSwitchItem(switch: SwitchItem) {
+        forceUpdate = true
+        switch.isChecked = !switch.isChecked
+        forceUpdate = false
+    }
 
     private fun setInstallPreferences(enable: Boolean) {
         notificationSwitch.isEnabled = enable
