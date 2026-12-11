@@ -69,6 +69,10 @@ class MicroGActivity : BaseSetupWizardActivity() {
     }
 
     override fun onNextPressed() {
+        if (enableSwitch.isChecked && notificationSwitch.isChecked) {
+            onConfirmPressed()
+            return
+        }
         val view = layoutInflater.inflate(R.layout.microg_review_dialog, null)
         view
             .requireViewById<ImageView>(R.id.microg_play_services_state)
