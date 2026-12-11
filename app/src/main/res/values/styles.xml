@@ -10,6 +10,7 @@
         <item name="sucUsePartnerResource">true</item>
         <item name="sudUsePartnerHeavyTheme">true</item>
         <item name="materialSwitchStyle">@style/SetupSwitch</item>
+        <item name="sudFooterBackgroundColor">?android:attr/colorBackground</item>
     </style>
 
     <style name="SetupSwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
