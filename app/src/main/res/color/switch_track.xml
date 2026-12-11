@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Calyx Institute
+     SPDX-License-Identifier: Apache-2.0
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:alpha="0.12"
+        android:color="?attr/colorSecondaryContainer"
+        android:state_enabled="false" android:state_checked="false"/>
+    <item
+        android:alpha="0.12"
+        android:color="?attr/colorOnSurface"
+        android:state_enabled="false" android:state_checked="true"/>
+    <item
+        android:color="?attr/colorPrimary"
+        android:state_checked="true"/>
+    <item
+        android:color="?attr/colorSecondaryContainer"/>
+</selector>
