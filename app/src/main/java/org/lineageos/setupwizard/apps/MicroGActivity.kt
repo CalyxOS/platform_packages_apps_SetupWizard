@@ -13,6 +13,7 @@ import com.google.android.setupdesign.items.SwitchItem
 import org.lineageos.setupwizard.R
 import org.lineageos.setupwizard.SetupWizardApp
 import org.lineageos.setupwizard.base.BaseSetupWizardActivity
+import org.lineageos.setupwizard.base.SwitchItemToggle
 import org.lineageos.setupwizard.util.SetupWizardUtils
 import org.lineageos.setupwizard.util.SetupWizardUtils.MICROG_SERVICE_ENABLED
 import org.lineageos.setupwizard.util.SetupWizardUtils.MICROG_PUSH_NOTIFCATIONS
@@ -35,6 +36,7 @@ class MicroGActivity : BaseSetupWizardActivity() {
         }
 
         setDescriptionText(getString(R.string.microg_summary))
+        SwitchItemToggle.selectToToggle(itemAdapter)
 
         enableSwitch.setOnCheckedChangeListener { _, isChecked ->
             if (forceUpdate) return@setOnCheckedChangeListener
