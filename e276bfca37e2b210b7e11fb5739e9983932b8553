@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81fe914d_63ba1ccb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2026-12-12T14:22:53Z",
+      "side": 1,
+      "message": "I think we should skip this for now, given it\u0027s for topic:garlic-level which is incomplete since 2 android versions now and not ready for shipping.",
+      "revId": "e276bfca37e2b210b7e11fb5739e9983932b8553",
+      "serverId": "35266860-6252-469c-a67d-185064479fc0"
+    }
+  ]
+}
