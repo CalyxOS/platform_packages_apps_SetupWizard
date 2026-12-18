@@ -23,4 +23,6 @@
     <string name="microg_location_switch_label">Hálózati pozíció</string>
     <string name="bootloader_warning_summary">Ennek a készüléknek jelenleg ki van nyitva bootloader-e. Kérem zárja le a bootloadert egy számítógépről. Keresse fel a <a href="https://calyxos.org/lock">calyxos.org/lock</a> oldalt további információkért.</string>
     <string name="reboot">Újraindítás</string>
+    <string name="frp_warning_title">Gyári visszaállítás elleni védelem figyelmeztetés</string>
+    <string name="frp_warning_summary">Ezen az eszközön engedélyezve van a gyári visszaállítás elleni védelem. A CalyxOS újratelepítése előtt flasheld a gyári operációs rendszert és távolítsd el a Google-fiókodat. További információ a calyxos.org/frp oldalon.</string>
 </resources>
